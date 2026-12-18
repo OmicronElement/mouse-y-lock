@@ -1,0 +1,63 @@
+Star Wars: Shadows of the Empire — DirectInput mouse Y-lock
+============================================================
+
+What it does
+------------
+Shadows reads the mouse through DirectInput (like a joystick). The proxy
+dinput.dll in the game's Sdata folder forwards to Windows' real dinput.dll
+but can zero the mouse Y axis while the lock is on. Horizontal (X) still works.
+
+Install
+-------
+1. From this folder, run:  install_sote_dinput.bat
+   (Administrator only if copy into Program Files fails.)
+2. Launch the game normally from Steam. The real executable is:
+   ...\Star Wars Shadows of the Empire\Sdata\Shadows.exe
+
+Hotkeys (in gameplay, game window focused)
+------------------------------------------
+  F8         — toggle mouse Y lock
+  Left Shift — while held, Y lock is ignored
+Lock starts OFF so menus and the launcher behave normally.
+
+Cheat menu
+----------
+During a level, press F9. That opens the N64 debug list: Get all stuff,
+Invincibility, Debug display, 50 lives, sleepy villains, Kill Dash, Teleport,
+level warps, and Wall ghost. Up and down move the highlight. F10 runs it.
+Esc closes the list.
+The pause-screen lines about holding the camera or crouch button are the
+challenge-point rewards, not this menu. Those only do something after the
+points for that difficulty are collected.
+A short beep confirms each toggle.
+
+Log
+---
+  Sdata\dinput_ylock.log  (next to Shadows.exe)
+
+Rebuild proxy after code changes
+---------------------------------
+  build_dinput.bat
+  install_sote_dinput.bat
+
+Uninstall / revert
+------------------
+  restore_sote_dinput.bat
+Or manually delete Sdata\dinput.dll and restore Sdata\dinput.dll.stock
+if you had a backup.
+
+Steam / Windows notes
+---------------------
+- Steam may verify game files and remove a replaced dinput.dll. If that happens,
+  run install_sote_dinput.bat again or exclude the file (not always possible).
+- dinput.dll is not a Windows "Known DLL", so the copy beside Shadows.exe is
+  loaded first (standard DLL search order for the game process).
+- Do not replace files under C:\Windows\System32.
+
+Optional test (no game required)
+--------------------------------
+  out\test_ylock.exe
+
+Separate tool (cursor hook, not DirectInput)
+--------------------------------------------
+  mouse_y_lock.py — locks OS cursor Y with F8/F9; use only if you still need it.
