@@ -2,7 +2,7 @@
 
 A local `dinput.dll` proxy for the Steam version of *Star Wars: Shadows of the Empire*.
 
-The game reads the mouse through DirectInput like a joystick. This DLL sits next to `Shadows.exe`, forwards to Windows' real DirectInput, and can freeze the mouse **Y** axis so looking stays level. Horizontal movement is unchanged.
+The game reads the mouse through DirectInput like a joystick. This DLL sits next to `Shadows.exe`, forwards to Windows' real DirectInput, and can freeze the mouse **Y** axis so moving the mouse vertically does not move the character. Horizontal movement is unchanged.
 
 It also exposes the leftover N64 debug-menu cheats through an overlay.
 
